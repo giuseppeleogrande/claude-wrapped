@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Wrapped — il tuo anno di idee</title>
+<style>
+:root  {
+  color-scheme:dark;
+  --bg:#141416;
+  --ink:#f6f3eb;
+  --muted:#a19fa7;
+  --line:#343438;
+  --lime:#d8f39b
+}
+*  {
+  box-sizing:border-box
+}
+[hidden]  {
+  display:none!important
+}
+body  {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+button  {
+  font:inherit;
+  cursor:pointer
+}
+button:focus-visible  {
+  outline:2px solid var(--lime);
+  outline-offset:5px
+}
+button:disabled  {
+  opacity:.3;
+  cursor:default
+}
+header  {
+  max-width:1440px;
+  margin:auto;
+  padding:28px 42px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px
+}
+.brand  {
+  font-size:21px;
+  font-weight:650;
+  letter-spacing:-.9px;
+  white-space:nowrap
+}
+.brand span  {
+  color:var(--muted);
+  font-weight:400
+}
+.brand i  {
+  font-style:normal;
+  color:var(--lime);
+  margin-right:9px
+}
+.tools  {
+  display:flex;
+  gap:10px;
+  align-items:center
+}
+.tools button,.arrow  {
+  border:1px solid var(--line);
+  border-radius:100px;
+  background:transparent;
+  color:var(--ink);
+  padding:11px 18px;
+  font-size:13px;
+  font-weight:550
+}
+.tools .download  {
+  background:var(--ink);
+  color:#161618;
+  border-color:var(--ink)
+}
+.demo  {
+  font:10px/1.4 ui-monospace,monospace;
+  letter-spacing:.8px;
+  color:var(--lime);
+  margin-left:18px;
+  text-transform:uppercase
+}
+main  {
+  max-width:1210px;
+  margin:12px auto 0;
+  padding:0 42px;
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+  gap:68px;
+  align-items:center
+}
+.intro  {
+  margin-bottom:26px
+}
+.eyebrow  {
+  font:11px/1.5 ui-monospace,monospace;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--muted)
+}
+h1  {
+  font-size:35px;
+  line-height:1.12;
+  letter-spacing:-1.6px;
+  font-weight:550;
+  margin:16px 0 18px
+}
+.intro p  {
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+  max-width:245px
+}
+.chapters  {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  position:relative;
+  margin:30px 0
+}
+.chapter  {
+  border:0;
+  background:transparent;
+  color:#a6a3ac;
+  text-align:left;
+  padding:9px 0 9px 20px;
+  font-size:13px;
+  position:relative
+}
+.chapter:before  {
+  content:"";
+  position:absolute;
+  left:1px;
+  top:15px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#49474e
+}
+.chapter[aria-current=true]  {
+  color:var(--ink)
+}
+.chapter[aria-current=true]:before  {
+  background:var(--lime);
+  box-shadow:0 0 12px #d8f39b60
+}
+.viewer  {
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:0
+}
+.canvas-wrap  {
+  position:relative;
+  width:min(100%,calc((100svh - 186px)*.8),580px);
+  border:1px solid #ffffff0f;
+  border-radius:8px;
+  overflow:hidden;
+  background:#19191c;
+  box-shadow:0 24px 80px #00000040
+}
+canvas  {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  touch-action:pan-y
+}
+.canvas-wrap.switching  {
+  animation:appear .32s ease-out
+}
+@keyframes appear  {
+  from  {
+    opacity:.35;
+    transform:translateY(7px)
+  }
+  to  {
+    opacity:1;
+    transform:translateY(0)
+  }
+}
+.pager  {
+  width:min(100%,580px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:18px;
+  gap:16px
+}
+.arrow  {
+  width:44px;
+  height:42px;
+  padding:0;
+  font-size:22px;
+  line-height:1
+}
+.position  {
+  font:11px/1 ui-monospace,monospace;
+  letter-spacing:1px;
+  color:var(--muted)
+}
+.position strong  {
+  font-weight:400;
+  color:var(--ink)
+}
+.progress  {
+  flex:1;
+  max-width:250px;
+  display:flex;
+  gap:4px
+}
+.progress span  {
+  height:2px;
+  flex:1;
+  background:#3a383f
+}
+.progress span.done  {
+  background:var(--lime)
+}
+footer  {
+  max-width:1210px;
+  margin:26px auto 20px;
+  padding:0 42px;
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  font-size:11px;
+  color:#8f8b96
+}
+.footer-link  {
+  color:#b4b0ba;
+  border:0;
+  background:none;
+  font:inherit;
+  padding:0;
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+dialog  {
+  max-width:600px;
+  width:calc(100% - 32px);
+  max-height:85svh;
+  background:#202023;
+  color:var(--ink);
+  border:1px solid #49464f;
+  padding:28px;
+  border-radius:16px
+}
+dialog::backdrop  {
+  background:#000b;
+  backdrop-filter:blur(8px)
+}
+.dialog-head  {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px
+}
+.dialog-head h2  {
+  font-size:24px;
+  letter-spacing:-.7px;
+  margin:0
+}
+.close  {
+  border:1px solid #49464f;
+  border-radius:50%;
+  background:none;
+  color:var(--ink);
+  height:34px;
+  width:34px;
+  font-size:20px
+}
+dialog p,dialog li  {
+  font-size:13px;
+  color:#c0bdc6;
+  line-height:1.7
+}
+dialog ul  {
+  padding-left:20px
+}
+dialog button.secondary  {
+  background:none;
+  color:var(--ink);
+  border:1px solid #57535e;
+  border-radius:30px;
+  padding:10px 18px;
+  margin-top:10px
+}
+.quality  {
+  padding-top:12px;
+  border-top:1px solid #49464f
+}
+.sr-only  {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0
+}
+@media(max-width:850px)  {
+  header  {
+    padding:20px 24px
+  }
+  main  {
+    grid-template-columns:190px minmax(0,1fr);
+    gap:25px;
+    padding:0 24px
+  }
+  h1  {
+    font-size:29px
+  }
+  footer  {
+    padding:0 24px
+  }
+  .demo  {
+    display:block;
+    margin-left:26px;
+    font-size:8px
+  }
+  .tools button  {
+    padding:10px 14px
+  }
+}
+@media(max-width:620px)  {
+  header  {
+    padding:17px 18px
+  }
+  .brand  {
+    font-size:17px
+  }
+  .tools  {
+    gap:7px
+  }
+  .tools button  {
+    font-size:11px;
+    padding:9px 11px
+  }
+  .tools .method  {
+    display:none
+  }
+  main  {
+    display:block;
+    margin:4px auto 0;
+    padding:0 16px
+  }
+  .sidebar  {
+    display:none
+  }
+  .canvas-wrap  {
+    width:min(100%,calc((100svh - 175px)*.8))
+  }
+  .pager  {
+    margin-top:16px;
+    max-width:470px
+  }
+  footer  {
+    padding:0 18px;
+    font-size:10px;
+    margin-top:20px
+  }
+  .progress  {
+    max-width:180px
+  }
+  .demo  {
+    font-size:7px;
+    margin-left:22px
+  }
+  .arrow  {
+    height:37px;
+    width:40px
+  }
+}
+@media(prefers-reduced-motion:reduce)  {
+  .canvas-wrap.switching  {
+    animation:none
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand"><i>◌</i>claude <span>wrapped</span></div><span class="demo" id="demo-label" hidden>Demo · dati sintetici</span></div>
+  <div class="tools"><button class="method" id="method-button">Come è calcolato</button><button id="download-button">Scarica PNG</button><button class="download" id="pdf-button">Scarica PDF ↓</button></div>
+</header>
+<main>
+  <aside class="sidebar">
+    <div class="intro"><div class="eyebrow" id="edition">Il tuo anno di idee</div><h1>Tutto parte<br>da una<br>domanda.</h1><p>Istantanee delle cose che hai pensato, scritto e costruito con Claude.</p></div>
+    <nav class="chapters" aria-label="Le card del Wrapped" id="chapters"></nav>
+  </aside>
+  <section class="viewer" aria-label="Claude Wrapped">
+    <div class="canvas-wrap" id="canvas-wrap"><canvas id="card" width="1080" height="1350" role="img" aria-describedby="card-description"></canvas></div>
+    <p class="sr-only" id="card-description" aria-live="polite"></p>
+    <nav class="pager" aria-label="Navigazione card"><button class="arrow" id="previous" aria-label="Card precedente">←</button><div class="progress" id="progress" aria-hidden="true"></div><span class="position"><strong id="current">01</strong> / <span id="total">09</span></span><button class="arrow" id="next" aria-label="Card successiva">→</button></nav>
+  </section>
+</main>
+<footer><span id="coverage"></span><button class="footer-link" id="footer-method">Dati e metodo</button></footer>
+<dialog id="method-dialog" aria-labelledby="method-title">
+  <div class="dialog-head"><h2 id="method-title">Dentro i numeri.</h2><button class="close" id="close-dialog" aria-label="Chiudi">×</button></div>
+  <p id="method-period"></p><ul id="method-list"></ul><p class="quality" id="quality"></p><p>I temi sono stimati con parole chiave.</p><button class="secondary" id="stats-button">Scarica le statistiche JSON</button>
+</dialog>
+<script id="wrapped-data" type="application/json">__WRAPPED_PAYLOAD__</script>
+<script>
+"use strict";
+const   {
+  stats,story
+} = JSON.parse(document.getElementById("wrapped-data").textContent);
+const totals=stats.totals, activity=stats.activity, W=1080, H=1350;
+const canvas=document.getElementById("card"), ctx=canvas.getContext("2d");
+const number=new Intl.NumberFormat("it-IT");
+const months=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const fmt=value=>number.format(value);
+const hour=String(activity.peak_hour).padStart(2,"0")+":00";
+const dateLabel=value=>new Date(value+"T12:00:00Z").toLocaleDateString("it-IT",  {
+  day:"numeric",month:"short",timeZone:"UTC"
+});
+const code=stats.claude_code||null;
+const tracks=stats.topics.filter(topic=>topic.name!=="Altri temi").slice(0,5);
+const topTopic=tracks[0]?.name||"Altri temi";
+const decimal=(value,digits)=>new Intl.NumberFormat("it-IT",{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
+// Big token counts as [value, long unit, short unit], e.g. ["1,18","miliardi","mld"].
+function compact(value)  {
+  if(value>=1e9)return [decimal(value/1e9,2),"miliardi","mld"];
+  if(value>=1e6)return [decimal(value/1e6,1),"milioni","mln"];
+  return [fmt(Math.round(value)),"",""];
+}
+const shortTokens=value=>{const [n,,unit]=compact(value);return (n+" "+unit).trim();};
+const dollars=value=>"$"+fmt(Math.round(value));
+const percent=value=>value<1?"<1%":Math.round(value)+"%";
+// Claude Code logs may cover one month only (--claude-code-month): those cards then name it.
+const codeMonth=code&&code.month?months[code.month-1]:"";
+const codeTag=()=>codeMonth?" · "+codeMonth:"";
+const cards=[
+  {key:"year",label:"Il tuo anno",color:"#b0a5fa",ring:"cover",desc:()=>`Claude Wrapped ${stats.year}. ${stats.name?stats.name+". ":""}${totals.conversations} conversazioni.`},
+  {key:"hour",label:"L'ora delle idee",color:"#d5ef9e",ring:"",desc:()=>`L'ora con più messaggi inviati è ${hour}, nel fuso ${stats.timezone}, con ${activity.peak_hour_messages} messaggi.`},
+  {key:"playlist",label:"La tua playlist",color:"#b0a5fa",ring:"",desc:()=>"Temi stimati. "+tracks.map((topic,i)=>`${i+1}. ${topic.name}, ${topic.conversations} chat`).join(". ")},
+  {key:"month",label:"Il mese più intenso",color:"#ff9b8e",ring:"",desc:()=>`Il mese più attivo è ${months[activity.peak_month-1]}, con ${fmt(activity.peak_month_messages)} messaggi inviati.`},
+  ...(code?[
+    {key:"model",label:"Il modello preferito"+codeTag(),color:"#ff9b8e",ring:"",desc:()=>`Il modello preferito è ${code.favorite_model}, con il ${percent(code.models[0].share)} delle risposte in Claude Code${inMonth}.`},
+    {key:"tokens",label:"I token"+codeTag(),color:"#a6dfea",ring:"",desc:()=>`${compact(code.tokens.total)[0]} ${compact(code.tokens.total)[1]} di token elaborati in Claude Code${inMonth}.`},
+    {key:"cost",label:"Il conto"+codeTag(),color:"#d5ef9e",ring:"",desc:()=>`Valore a listino API${inMonth}: ${dollars(code.cost_usd)}.`},
+  ]:[]),
+  {key:"next",label:"Il prossimo anno",color:"#b0a5fa",ring:"",desc:()=>`Si continua nel ${stats.year+1}.`},
+];
+// Claude Code keeps logs only for recent sessions, so every Claude Code card says which period it covers.
+const inMonth=codeMonth?" a "+codeMonth:"";
+const pad=value=>String(value).padStart(2,"0");
+let index=0, touchStart=null;
+// Render the same 1080 × 1350 artwork for the viewer and PNG downloads.
+function makeNoise()  {
+  const tile=document.createElement("canvas");
+  tile.width=256;
+  tile.height=256;
+  const c=tile.getContext("2d"), data=c.createImageData(256,256);
+  let seed=81071;
+  for(let i=0;
+  i<data.data.length;
+  i+=4)  {
+    seed=(1664525*seed+1013904223)>>>0;
+    const shade=seed>>>24;
+    data.data[i]=shade;
+    data.data[i+1]=shade;
+    data.data[i+2]=shade;
+    data.data[i+3]=19;
+  }
+  c.putImageData(data,0,0);
+  return tile;
+}
+const noise=makeNoise();
+function ring(x,y,rx,ry,rotation,scale=1)  {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(rotation);
+  ctx.scale(scale,scale);
+  const bands=[["#e56e64",112,26],["#7d9d3f",82,16],["#7d7de8",59,12],["#8ce9e8",33,10],["#d7f4ef",8,8]];
+  for(const [color,width,blur] of bands)  {
+    ctx.beginPath();
+    ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.filter=`blur(${blur}px)`;
+    ctx.globalAlpha=.72;
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.filter="none";
+  ctx.globalAlpha=1;
+}
+function background(i)  {
+  const variant=cards[i].ring;
+  ctx.fillStyle="#19191c";
+  ctx.fillRect(0,0,W,H);
+  if(variant==="cover")  {
+    ring(640,-110,690,400,-.31);
+    ring(1060,1430,790,240,-.36);
+  }
+  else if(variant==="a")  {
+    ring(510,-185,540,350,.1,.9);
+    ring(620,1530,550,340,-.1,.9);
+  }
+  else if(variant==="b")  {
+    ring(1080,40,630,310,-.55);
+    ring(-250,1410,640,350,-.25);
+  }
+  else if(variant==="end")  {
+    ring(280,-90,650,340,-.35);
+    ring(1020,1510,660,360,-.35);
+  }
+  else  {
+    ring(260,-400,930,430,-.35);
+    ring(940,1550,930,350,-.25);
+  }
+  ctx.fillStyle=ctx.createPattern(noise,"repeat");
+  ctx.fillRect(0,0,W,H);
+}
+function text(value,x,y,size,color="#f5f2e9",weight=500,align="left")  {
+  ctx.font=`${Math.round(weight/100)*100} ${size}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+  ctx.fillStyle=color;
+  ctx.textAlign=align;
+  ctx.textBaseline="alphabetic";
+  ctx.fillText(String(value),x,y);
+}
+function fit(value,x,y,size,maxWidth,color,weight=750)  {
+  ctx.font=`${Math.round(weight/100)*100} ${size}px system-ui, sans-serif`;
+  while(ctx.measureText(String(value)).width>maxWidth&&size>16)  {
+    size-=2;
+    ctx.font=`${Math.round(weight/100)*100} ${size}px system-ui, sans-serif`;
+  }
+  text(value,x,y,size,color,weight);
+}
+function wrap(value,size,maxWidth,weight)  {
+  ctx.font=`${Math.round(weight/100)*100} ${size}px system-ui, sans-serif`;
+  let line="";
+  const rows=[];
+  for(const word of value.split(/\s+/))  {
+    const candidate=line?line+" "+word:word;
+    if(ctx.measureText(candidate).width>maxWidth&&line)  {
+      rows.push(line);
+      line="";
+    }
+    for(const character of (line?" ":"")+word)  {
+      if(ctx.measureText(line+character).width>maxWidth&&line)  {
+        rows.push(line);
+        line="";
+      }
+      line+=character;
+    }
+  }
+  if(line)rows.push(line);
+  return rows;
+}
+function lines(value,x,y,size,maxWidth,lineHeight,color="#f5f2e9",weight=500)  {
+  const rows=wrap(value,size,maxWidth,weight);
+  rows.forEach((row,i)=>text(row,x,y+i*lineHeight,size,color,weight));
+  return y+rows.length*lineHeight;
+}
+function paragraph(value,x,y,size,maxWidth,maxHeight,color,weight)  {
+  while(wrap(value,size,maxWidth,weight).length*size*1.12>maxHeight&&size>24)size-=2;
+  return lines(value,x,y,size,maxWidth,size*1.12,color,weight);
+}
+function rule(y)  {
+  ctx.fillStyle="#ffffff28";
+  ctx.fillRect(88,y,904,1);
+}
+function metric(value,label,x,y,color)  {
+  fit(value,x,y,69,385,color,700);
+  text(label,x,y+45,25,"#bab6c3",400);
+}
+function header(i)  {
+  text("claude wrapped",88,88,27,"#f5f2e9",550);
+  text(stats.year,992,88,27,"#f5f2e9",400,"right");
+  text(cards[i].label.toUpperCase(),88,195,20,cards[i].color,550);
+}
+function bars(values,x,y,width,height,active,color,monthMode=false)  {
+  const max=Math.max(...values,1), gap=monthMode?15:7, barWidth=(width-gap*(values.length-1))/values.length;
+  values.forEach((value,i)=>  {
+    const h=Math.max(value/max*height,3);
+    ctx.fillStyle=i===active?color:"#ffffff28";
+    ctx.fillRect(x+i*(barWidth+gap),y+height-h,barWidth,h);
+    if(monthMode)text(months[i].slice(0,1).toUpperCase(),x+i*(barWidth+gap)+barWidth/2,y+height+40,19,"#bdb9c5",400,"center");
+  });
+}
+function pill(x,y,w,h,color)  {
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,w,h,h/2); else ctx.rect(x,y,w,h);
+  ctx.fill();
+}
+// Playlist cover: a small square painted with the ribbon colours, with the theme's initials.
+function cover(x,y,size,row,label)  {
+  const bands=["#e56e64","#7d9d3f","#7d7de8","#8ce9e8","#d7f4ef"];
+  const g=ctx.createLinearGradient(x,y,x+size,y+size);
+  g.addColorStop(0,bands[row%bands.length]);
+  g.addColorStop(1,bands[(row+2)%bands.length]);
+  ctx.fillStyle=g;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,size,size,8); else ctx.rect(x,y,size,size);
+  ctx.fill();
+  text(label,x+size/2,y+size*.63,size*.34,"#19191c",750,"center");
+}
+function initials(name)  {
+  return name.split(/\s+/).filter(word=>word.length>1).slice(0,2).map(word=>word[0].toUpperCase()).join("");
+}
+function paint(i)  {
+  ctx.clearRect(0,0,W,H);
+  background(i);
+  header(i);
+  const accent=cards[i].color, key=cards[i].key;
+  if(key==="year")  {
+    fit(String(stats.year),80,405,180,910,"#f5f2e9",750);
+    paragraph(story.opening||"Le idee non dormono.",88,570,100,900,330,accent,720);
+    const copy=stats.name?stats.name+", questo è il tuo anno con Claude.":"Questo è il tuo anno con Claude.";
+    lines(copy,92,945,36,820,49,"#d3cfd9",400);
+  }
+  else if(key==="hour")  {
+    lines("L'ora delle tue idee.",88,350,73,900,87,"#f5f2e9",550);
+    fit(hour,80,655,211,920,accent,780);
+    text("La fascia oraria con più messaggi.",92,738,31,"#dfdbe5",400);
+    bars(activity.hourly,92,880,900,195,activity.peak_hour,accent);
+    text("00",92,1120,22,"#bab6c3",400);
+    text("23",990,1120,22,"#bab6c3",400,"right");
+  }
+  else if(key==="playlist")  {
+    lines(`La tua playlist del ${stats.year}.`,88,340,70,900,83,"#f5f2e9",550);
+    const total=stats.topics.reduce((sum,topic)=>sum+topic.conversations,0)||1;
+    tracks.forEach((topic,row)=>  {
+      const y=470+row*128;
+      text(String(row+1),104,y+58,30,row===0?accent:"#bab6c3",600,"center");
+      cover(138,y,90,row,initials(topic.name));
+      fit(topic.name,256,y+42,38,560,row===0?accent:"#f5f2e9",row===0?700:500);
+      text(fmt(topic.conversations)+" chat",256,y+80,24,"#bab6c3",400);
+      text(Math.round(topic.conversations/total*100)+"%",992,y+56,30,"#dfdbe5",500,"right");
+    });
+  }
+  else if(key==="month")  {
+    lines("Quel mese eri ovunque.",88,350,70,900,83,"#f5f2e9",550);
+    fit(months[activity.peak_month-1],85,595,116,910,accent,750);
+    text(fmt(activity.peak_month_messages)+" messaggi inviati",92,675,39,"#dfdbe5",400);
+    bars(activity.monthly,92,825,900,260,activity.peak_month-1,accent,true);
+  }
+  else if(key==="model")  {
+    fit(codeMonth?`A ${codeMonth} avevi un preferito.`:"Hai un preferito.",88,345,72,900,"#f5f2e9",550);
+    fit(code.favorite_model,80,610,190,920,accent,780);
+    fit(`${percent(code.models[0].share)} delle risposte che hai ricevuto in Claude Code${inMonth}`,92,685,32,900,"#dfdbe5",400);
+    rule(780);
+    code.models.slice(0,4).forEach((model,row)=>  {
+      const y=870+row*82;
+      fit(model.name,92,y,34,220,row===0?accent:"#e5e0eb",row===0?700:450);
+      pill(340,y-20,540,16,"#ffffff1f");
+      pill(340,y-20,Math.max(540*model.share/100,16),16,row===0?accent:"#ffffff80");
+      text(percent(model.share),992,y,30,"#dfdbe5",500,"right");
+    });
+  }
+  else if(key==="tokens")  {
+    fit(codeMonth?`${codeMonth[0].toUpperCase()+codeMonth.slice(1)}, un fiume di token.`:"Un fiume di token.",88,345,72,900,"#f5f2e9",550);
+    const [value,unit]=compact(code.tokens.total);
+    fit(value,80,665,215,920,accent,780);
+    text((unit+" di token"+inMonth).trim(),92,745,40,"#dfdbe5",400);
+    rule(900);
+    metric(shortTokens(code.tokens.output),"generati da Claude",92,1020,accent);
+  }
+  else if(key==="cost")  {
+    lines("Se avessi pagato a consumo…",88,345,66,900,78,"#f5f2e9",550);
+    fit(dollars(code.cost_usd),80,665,215,920,accent,780);
+    text("di valore a listino API"+inMonth,92,745,40,"#dfdbe5",400);
+    rule(900);
+    const priced=code.models.filter(model=>model.cost_usd>0).sort((x,y)=>y.cost_usd-x.cost_usd);
+    if(priced[0])metric("$"+decimal(priced[0].cost_usd,2),priced[0].name,92,1020,accent);
+    if(priced[1])metric("$"+decimal(priced[1].cost_usd,2),priced[1].name,585,1020,"#f5f2e9");
+  }
+  else if(key==="next")  {
+    lines("Si continua nel",88,560,96,900,108,"#f5f2e9",600);
+    fit(String(stats.year+1)+".",80,800,260,920,accent,780);
+  }
+}
+function show(nextIndex)  {
+  index=Math.max(0,Math.min(cards.length-1,nextIndex));
+  paint(index);
+  document.getElementById("current").textContent=pad(index+1);
+  document.getElementById("previous").disabled=index===0;
+  document.getElementById("next").disabled=index===cards.length-1;
+  document.querySelectorAll(".chapter").forEach((button,i)=>button.setAttribute("aria-current",String(i===index)));
+  document.querySelectorAll(".progress span").forEach((bar,i)=>bar.classList.toggle("done",i<=index));
+  document.getElementById("card-description").textContent=cards[index].desc();
+  canvas.setAttribute("aria-label",cards[index].label);
+}
+function download(blob,name)  {
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;
+  link.download=name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+cards.forEach(({label},i)=>  {
+  const button=document.createElement("button");
+  button.className="chapter";
+  button.textContent=label;
+  button.addEventListener("click",()=>show(i));
+  document.getElementById("chapters").append(button);
+  document.getElementById("progress").append(document.createElement("span"));
+});
+document.getElementById("next").addEventListener("click",()=>show(index+1));
+document.getElementById("previous").addEventListener("click",()=>show(index-1));
+document.addEventListener("keydown",event=>  {
+  if(document.getElementById("method-dialog").open)return;
+  if(event.key==="ArrowRight")show(index+1);
+  if(event.key==="ArrowLeft")show(index-1);
+});
+canvas.addEventListener("touchstart",event=>  {
+  touchStart=event.changedTouches[0];
+},  {
+  passive:true
+});
+canvas.addEventListener("touchend",event=>  {
+  if(!touchStart)return;
+  const end=event.changedTouches[0], dx=end.clientX-touchStart.clientX, dy=end.clientY-touchStart.clientY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1));
+  touchStart=null;
+},  {
+  passive:true
+});
+document.getElementById("download-button").addEventListener("click",()=>canvas.toBlob(blob=>  {
+  if(blob)download(blob,`claude-wrapped-${stats.year}-${String(index+1).padStart(2,"0")}.png`);
+},"image/png"));
+const dialog=document.getElementById("method-dialog");
+document.getElementById("method-button").addEventListener("click",()=>dialog.showModal());
+document.getElementById("footer-method").addEventListener("click",()=>dialog.showModal());
+document.getElementById("close-dialog").addEventListener("click",()=>dialog.close());
+document.getElementById("stats-button").addEventListener("click",()=>download(new Blob([JSON.stringify(stats,null,2)],  {
+  type:"application/json"
+}),`claude-wrapped-${stats.year}-stats.json`));
+for(const key of ["scope","activity","topics","automated","claude_code","coverage"])  {
+  const item=document.createElement("li");
+  if(!stats.methodology[key]||(key==="claude_code"&&!code))continue;
+  item.textContent=stats.methodology[key];
+  document.getElementById("method-list").append(item);
+}
+document.getElementById("method-period").textContent=`${stats.year} · ${stats.timezone} · dal ${dateLabel(stats.period.first)} al ${dateLabel(stats.period.last)}`;
+const q=stats.quality;
+document.getElementById("quality").textContent=`Qualità dell'export completo. ${q.duplicate_messages_removed} duplicati rimossi, ${q.automated_conversations_excluded??0} chat automatiche escluse, ${q.missing_or_invalid_timestamp} messaggi senza data valida, ${q.unknown_role} ruoli non riconosciuti, ${q.timestamps_assumed_utc} date senza fuso interpretate in UTC.`;
+document.getElementById("demo-label").hidden=!stats.demo;
+document.getElementById("edition").textContent=stats.year+" · Il tuo anno di idee";
+document.getElementById("coverage").textContent=(stats.demo?"Dati sintetici di esempio":"Dati del tuo export")+" · Progetto indipendente";
+// Minimal PDF writer: one page per card, each page a full-bleed JPEG of the card.
+function buildPdf(pages,pageWidth,pageHeight)  {
+  const encoder=new TextEncoder(), chunks=[], offsets=[];
+  let length=0;
+  const push=data=>{const bytes=typeof data==="string"?encoder.encode(data):data;chunks.push(bytes);length+=bytes.length;};
+  const object=(id,write)=>{offsets[id]=length;push(`${id} 0 obj\n`);write();push("\nendobj\n");};
+  push("%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n");
+  object(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));
+  object(2,()=>push(`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,k)=>`${3+3*k} 0 R`).join(" ")}] >>`));
+  pages.forEach((image,k)=>  {
+    const id=3+3*k, content=`q ${pageWidth} 0 0 ${pageHeight} 0 0 cm /Im0 Do Q`;
+    object(id,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /XObject << /Im0 ${id+2} 0 R >> >> /Contents ${id+1} 0 R >>`));
+    object(id+1,()=>push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+    object(id+2,()=>  {
+      push(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${image.length} >>\nstream\n`);
+      push(image);
+      push("\nendstream");
+    });
+  });
+  const xref=length, size=3+3*pages.length;
+  push(`xref\n0 ${size}\n0000000000 65535 f \n`+offsets.slice(1).map(offset=>String(offset).padStart(10,"0")+" 00000 n \n").join(""));
+  push(`trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function jpegBytes()  {
+  const binary=atob(canvas.toDataURL("image/jpeg",.93).split(",")[1]), bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return bytes;
+}
+document.getElementById("pdf-button").addEventListener("click",()=>  {
+  const pages=cards.map((_,i)=>{paint(i);return jpegBytes();});
+  paint(index);
+  download(buildPdf(pages,540,675),`claude-wrapped-${stats.year}.pdf`);
+});
+document.getElementById("total").textContent=pad(cards.length);
+// An optional #N in the address opens card N.
+show((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>
