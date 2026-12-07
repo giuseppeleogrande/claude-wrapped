@@ -750,7 +750,7 @@ for(const key of ["scope","activity","topics","automated","claude_code","coverag
 }
 document.getElementById("method-period").textContent=`${stats.year} · ${stats.timezone} · dal ${dateLabel(stats.period.first)} al ${dateLabel(stats.period.last)}`;
 const q=stats.quality;
-document.getElementById("quality").textContent=`Qualità dell'export completo. ${q.duplicate_messages_removed} duplicati rimossi, ${q.automated_conversations_excluded??0} chat automatiche escluse, ${q.missing_or_invalid_timestamp} messaggi senza data valida, ${q.unknown_role} ruoli non riconosciuti, ${q.timestamps_assumed_utc} date senza fuso interpretate in UTC.`;
+document.getElementById("quality").textContent=`Qualità dell'export completo. ${q.duplicate_messages_removed} duplicati rimossi, ${q.automated_conversations_excluded??0} chat automatiche escluse, ${q.missing_or_invalid_timestamp} messaggi senza data valida, ${q.unknown_role} ruoli non riconosciuti, ${q.timestamps_assumed_utc} date senza fuso interpretate in UTC.`+(code&&code.unpriced_responses?` ${code.unpriced_responses} risposte di Claude Code usano modelli senza prezzo in tabella e sono escluse dal costo.`:"");
 document.getElementById("demo-label").hidden=!stats.demo;
 document.getElementById("edition").textContent=stats.year+" · Il tuo anno di idee";
 document.getElementById("coverage").textContent=(stats.demo?"Dati sintetici di esempio":"Dati del tuo export")+" · Progetto indipendente";

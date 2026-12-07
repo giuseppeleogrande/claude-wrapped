@@ -456,7 +456,7 @@ def analyze(conversations, year=None, timezone_name="Europe/Rome", name="", acco
             "claude_code": "Modelli, token e costo vengono dai log locali di Claude Code (terminale, VS Code, app desktop). "
                            "L'export delle chat non indica il modello. Claude Code cancella i log delle sessioni "
                            "inattive da più di 30 giorni (impostazione cleanupPeriodDays), quindi i numeri coprono "
-                           "solo il periodo indicato. Il costo è il valore a listino API, "
+                           "solo il periodo di cui restano i log. Il costo è il valore a listino API, "
                            "non quanto hai pagato con un abbonamento."
         }
     }

@@ -21,7 +21,7 @@ Claude può avere limiti sulla dimensione degli allegati e sull'uso degli strume
 
 ## Il formato del manifest
 
-L'importazione riconosce questo indice e trova gli archivi di conversazioni nella stessa cartella
+L'importazione riconosce questo indice e trova gli archivi di conversazioni nella stessa cartella:
 
 ```json
 {
@@ -49,13 +49,13 @@ Richiede Python 3.9 o successivo e un database dei fusi orari per i nomi IANA. `
 python wrapped.py conversations-000.zip --year 2026 --name Ada --timezone Europe/Rome
 ```
 
-Per un manifest e archivi nella stessa cartella
+Per un manifest con gli archivi nella stessa cartella:
 
 ```sh
 python wrapped.py private/manifest.json --year 2026
 ```
 
-Per un export diviso in più parti
+Per un export diviso in più parti:
 
 ```sh
 python wrapped.py private/conversations-000.zip private/conversations-001.zip
@@ -67,7 +67,7 @@ L'anno predefinito è l'ultimo con messaggi utente. Il fuso predefinito è `Euro
 
 Le chat create dai task pianificati vengono escluse automaticamente. Per conteggiarle comunque usa `--keep-automated`.
 
-Il risultato viene scritto in `output/`
+Il risultato viene scritto in `output/`:
 
 - `claude-wrapped.html` contiene le card e i dati aggregati incorporati. Si apre in un browser senza connessione.
 - `stats.json` contiene i conteggi, il periodo, il metodo e i contatori di qualità.
@@ -83,7 +83,7 @@ Se usi Claude Code (da terminale, in VS Code o nell'app desktop), il generatore 
 - L'export delle chat di claude.ai non indica il modello né i token, quindi queste tre card compaiono solo se ci sono i log di Claude Code.
 - Claude Code cancella i log delle sessioni inattive da più di 30 giorni. I numeri coprono quindi solo il periodo di cui restano i log, e i modelli usati prima (per esempio versioni precedenti di Opus) non compaiono. Per conservarli per il prossimo Wrapped imposta `"cleanupPeriodDays": 400` in `~/.claude/settings.json`. Il generatore stampa il periodo coperto; se è breve puoi limitare le tre card a un solo mese con `--claude-code-month 11` (in questo caso novembre), e le card lo dichiarano.
 - Ogni risposta dell'API viene contata una volta, anche se il log la ripete per ogni blocco.
-- Il costo usa i prezzi API in `PRICES` dentro `wrapped.py`, cache comprese (scrittura a 5 minuti e a 1 ora, lettura). È un valore di riferimento: con un abbonamento Pro o Max il costo reale è fisso. I modelli assenti dalla tabella vengono contati ma non prezzati, e la pagina lo segnala.
+- Il costo usa i prezzi API in `PRICES` dentro `wrapped.py`, cache comprese (scrittura a 5 minuti e a 1 ora, lettura). È un valore di riferimento: con un abbonamento Pro o Max il costo reale è fisso. I modelli assenti dalla tabella vengono contati ma non prezzati, e il loro numero compare in **Dati e metodo**.
 
 ## Le card
 
@@ -114,14 +114,14 @@ I messaggi privi di una data valida e i ruoli non riconosciuti vengono esclusi e
 
 ## Demo e verifica
 
-`demo/claude-wrapped.html` è un esempio navigabile prodotto da dati sintetici. Per rigenerarlo
+`demo/claude-wrapped.html` è un esempio navigabile prodotto da dati sintetici. Per rigenerarlo ed eseguire i test:
 
 ```sh
 python wrapped.py --demo --name Demo --out demo
 python -m unittest discover -s tests -v
 ```
 
-I test verificano parsing, log di Claude Code e calcolo del costo, manifest, archivi multiparte, duplicati, fusi orari, confini annuali, input incompleti e incorporamento sicuro del JSON nell'HTML. Formato del manifest e degli archivi verificati su un export reale.
+I test verificano parsing, log di Claude Code e calcolo del costo, manifest, archivi multiparte, duplicati, fusi orari, confini annuali, input incompleti e incorporamento sicuro del JSON nell'HTML. Il formato del manifest e degli archivi è stato verificato su un export reale.
 
 Le card e l'export PDF sono stati verificati in Edge headless su un export reale: il PDF generato ha una pagina per card ed è leggibile da `pypdf`.
 
